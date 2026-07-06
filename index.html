@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NovaTone Audio — Hear Every Detail</title>
+  <meta name="description" content="Premium wireless audio engineered for work, travel, fitness, gaming, and everyday listening. Shop NovaTone Audio's full collection of earbuds, headphones, and speakers.">
+  <meta name="theme-color" content="#111827">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/svg+xml" href="assets/novatone-mark.svg">
+  <style>
+    /* Hero product visual placeholder */
+    .hero-product-placeholder {
+      width: 100%;
+      max-width: 520px;
+      aspect-ratio: 1/1;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at 35% 35%, rgba(129,140,248,.4), rgba(79,70,229,.15) 50%, transparent 80%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 180px;
+      filter: drop-shadow(0 40px 80px rgba(79,70,229,.5));
+      animation: float 6s ease-in-out infinite;
+      position: relative;
+    }
+    .hero-product-placeholder::before {
+      content: '';
+      position: absolute;
+      width: 80%;
+      height: 80%;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,.05);
+      animation: spin 20s linear infinite;
+    }
+    .hero-product-placeholder::after {
+      content: '';
+      position: absolute;
+      width: 110%;
+      height: 110%;
+      border-radius: 50%;
+      border: 1px dashed rgba(79,70,229,.2);
+      animation: spin 30s linear infinite reverse;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .hero-img-real {
+      width: 100%;
+      max-width: 520px;
+      border-radius: var(--radius-xl);
+      filter: drop-shadow(0 40px 80px rgba(79,70,229,.5));
+      animation: float 6s ease-in-out infinite;
+      object-fit: contain;
+    }
+
+    /* Why section dark bg */
+    .why-section { background: var(--bg); }
+
+    /* Instagram gallery placeholder colors */
+    .gallery-placeholder-1 { background: linear-gradient(135deg, #1a1a2e, #4F46E5); }
+    .gallery-placeholder-2 { background: linear-gradient(135deg, #1D4ED8, #818CF8); }
+    .gallery-placeholder-3 { background: linear-gradient(135deg, #14532D, #22C55E); }
+    .gallery-placeholder-4 { background: linear-gradient(135deg, #374151, #6B7280); }
+    .gallery-placeholder-5 { background: linear-gradient(135deg, #1E3A5F, #4F46E5); }
+    .gallery-placeholder-6 { background: linear-gradient(135deg, #7C3AED, #C4B5FD); }
+
+    .gallery-placeholder {
+      width: 100%; height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+      color: rgba(255,255,255,.7);
+    }
+
+    /* Stats strip */
+    .stats-strip {
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 48px 0;
+    }
+  </style>
+</head>
+<body class="v2-home">
+
+<!-- ============================================================
+     NAVIGATION
+     ============================================================ -->
+<nav class="navbar v2-navbar" role="navigation" aria-label="Main navigation">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo" aria-label="NovaTone Audio home">
+      Nova<span>Tone</span>
+    </a>
+    <div class="nav-links" role="list">
+      <a href="products.html" role="listitem">Products</a>
+      <a href="products.html#collections" role="listitem">Solutions</a>
+      <a href="#why-title" role="listitem">Innovation</a>
+      <a href="#support" role="listitem">Support</a>
+    </div>
+    <div class="nav-actions">
+      <button class="nav-icon-btn search-btn" id="searchBtn" aria-label="Search" style="color:#111827">🔍</button>
+      <a href="#" class="nav-icon-btn" aria-label="Wishlist" onclick="Toast.show('Wishlist coming soon','','❤️'); return false;" style="color:#111827">🤍</a>
+      <a href="cart.html" class="nav-icon-btn cart-btn" aria-label="Shopping cart" style="color:#111827">
+        🛒
+        <span class="cart-count" aria-live="polite" aria-label="Cart items">0</span>
+      </a>
+      <a href="products.html" class="v2-nav-btn" aria-label="Shop Now">Shop Now <span style="background:#D9F95D;color:#111;border-radius:50%;width:18px;height:18px;display:flex;align-items:center;justify-content:center;font-size:10px;margin-left:4px;">↗</span></a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" style="color:#111827">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile menu -->
+<div class="mobile-menu" role="dialog" aria-label="Mobile navigation">
+  <a href="products.html">Products</a>
+  <a href="products.html#collections">Collections</a>
+  <a href="#support">Support</a>
+  <a href="#about">About</a>
+  <a href="cart.html">Cart</a>
+  <a href="#">Login</a>
+</div>
+
+<!-- Quick View Modal -->
+<div class="modal-overlay" id="quickViewModal" role="dialog" aria-modal="true" aria-label="Quick product view">
+  <div class="modal-box">
+    <button class="modal-close" aria-label="Close quick view">✕</button>
+    <div class="modal-inner">
+      <div class="modal-img-side">
+        <div class="modal-product-img" style="width:100%;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;border-radius:var(--radius-lg);overflow:hidden;"></div>
+      </div>
+      <div class="modal-info-side">
+        <div class="modal-product-rating" style="margin-bottom:12px;"></div>
+        <h2 class="modal-product-name" style="font-size:24px;font-weight:800;letter-spacing:-0.5px;margin-bottom:8px;"></h2>
+        <div class="modal-product-price" style="font-size:32px;font-weight:900;color:var(--secondary);margin-bottom:16px;"></div>
+        <p class="modal-product-desc" style="font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:20px;"></p>
+        <ul class="modal-product-features" style="margin-bottom:28px;"></ul>
+        <button class="btn btn-primary modal-add-btn" style="width:100%;justify-content:center;">Add to Cart</button>
+        <a href="#" class="modal-detail-link" style="display:block;text-align:center;margin-top:12px;font-size:13px;color:var(--secondary);">View Full Details →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     HERO SECTION
+     ============================================================ -->
+<section class="v2-hero" aria-labelledby="hero-title">
+  <div class="v2-hero-bg"></div>
+  <div class="container">
+    <div class="v2-hero-grid">
+      <div class="hero-content">
+        <div class="v2-hero-badge">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          NEXT-GEN GADGETS
+        </div>
+        <h1 class="v2-hero-title" id="hero-title">
+          TECH THAT
+          <span>EMPOWERS</span>
+          EVERY DAY
+        </h1>
+        <p class="v2-hero-subtitle">
+          Smart. Sleek. Seamless. Explore technology designed to elevate the way you live and work.
+        </p>
+        <a href="products.html" class="v2-btn-neon">
+          EXPLORE DEVICES
+          <div class="v2-btn-neon-icon">→</div>
+        </a>
+      </div>
+
+      <div class="v2-collage">
+        <img src="assets/studio-x.png" alt="Studio X Headphones" class="v2-c-1">
+        <img src="assets/air-pro.png" alt="Air Pro Earbuds" class="v2-c-2">
+        <img src="assets/sport-beat.png" alt="Sport Beat Earbuds" class="v2-c-3">
+        <div class="v2-c-dots">
+          <div></div><div></div><div></div><div></div><div></div>
+          <div></div><div></div><div></div><div></div><div></div>
+          <div></div><div></div><div></div><div></div><div></div>
+          <div></div><div></div><div></div><div></div><div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dark Block embedded in hero area matching reference -->
+    <div class="v2-dark-block">
+      <div class="v2-dark-eyebrow">BUILT FOR THE FUTURE</div>
+      <div class="v2-features-grid">
+        <div>
+          <div class="v2-f-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+          </div>
+          <h3 class="v2-f-title">INNOVATIVE DESIGN</h3>
+          <p class="v2-f-desc">Crafted with precision and a focus on the future to seamlessly blend into your lifestyle.</p>
+        </div>
+        <div>
+          <div class="v2-f-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg>
+          </div>
+          <h3 class="v2-f-title">POWERFUL PERFORMANCE</h3>
+          <p class="v2-f-desc">High-speed, high-efficiency technology you can trust for your most demanding tasks.</p>
+        </div>
+        <div>
+          <div class="v2-f-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"></path><circle cx="5" cy="19" r="1"></circle></svg>
+          </div>
+          <h3 class="v2-f-title">SEAMLESS CONNECTIVITY</h3>
+          <p class="v2-f-desc">Stay connected anywhere, anytime with ease and multi-point Bluetooth support.</p>
+        </div>
+        <div>
+          <div class="v2-f-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+          </div>
+          <h3 class="v2-f-title">SECURE BY DEFAULT</h3>
+          <p class="v2-f-desc">Advanced protection for your data and devices built straight into the core hardware.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FEATURED CATEGORIES
+     ============================================================ -->
+<section class="section bg-white" id="collections" aria-labelledby="categories-title">
+  <div class="container">
+    <header class="section-header">
+      <span class="section-eyebrow">Browse By Category</span>
+      <h2 class="section-title" id="categories-title">Find Your Perfect Sound</h2>
+      <p class="section-subtitle">From studio-grade headphones to sport-ready earbuds — discover audio gear built for your lifestyle.</p>
+    </header>
+    <div class="categories-grid">
+      <a href="products.html?cat=earbuds" class="category-card" aria-label="Wireless Earbuds category">
+        <span class="category-icon" aria-hidden="true" style="display:flex;align-items:center;justify-content:center;height:48px;width:48px;margin:0 auto 16px;">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--secondary)"><path d="M3 18v-6a9 9 0 0 1 18 0v6"></path><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path></svg>
+        </span>
+        <div class="category-name">Wireless Earbuds</div>
+        <div class="category-count">3 Products</div>
+      </a>
+      <a href="products.html?cat=over-ear" class="category-card" aria-label="Over-Ear Headphones category">
+        <span class="category-icon" aria-hidden="true" style="display:flex;align-items:center;justify-content:center;height:48px;width:48px;margin:0 auto 16px;">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--secondary)"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+        </span>
+        <div class="category-name">Over-Ear</div>
+        <div class="category-count">2 Products</div>
+      </a>
+      <a href="products.html?cat=sports" class="category-card" aria-label="Sports category">
+        <span class="category-icon" aria-hidden="true" style="display:flex;align-items:center;justify-content:center;height:48px;width:48px;margin:0 auto 16px;">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--secondary)"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+        </span>
+        <div class="category-name">Sports</div>
+        <div class="category-count">1 Product</div>
+      </a>
+      <a href="products.html?cat=speakers" class="category-card" aria-label="Speakers category">
+        <span class="category-icon" aria-hidden="true" style="display:flex;align-items:center;justify-content:center;height:48px;width:48px;margin:0 auto 16px;">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--secondary)"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+        </span>
+        <div class="category-name">Speakers</div>
+        <div class="category-count">1 Product</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FEATURED PRODUCTS
+     ============================================================ -->
+<section class="section" id="products" aria-labelledby="products-title" style="padding-top:0">
+  <div class="container">
+    <header class="v2-section-header">
+      <h2 class="v2-section-eyebrow" id="products-title">Explore Our Top Picks</h2>
+      <div class="v2-section-line"></div>
+    </header>
+    <div class="products-grid" id="productsGrid" role="list" aria-label="Featured products">
+      <!-- Rendered by JS -->
+    </div>
+    <div class="text-center mt-8">
+      <a href="products.html" class="btn btn-outline-dark">View All Products →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     V2 STATS BANNER
+     ============================================================ -->
+<div class="container">
+  <div class="v2-stats-banner">
+    <div class="v2-stats-grid" style="padding:0 40px">
+      <div class="v2-stat-item">
+        <div class="v2-stat-icon" style="display:flex;align-items:center;">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#D9F95D"><polyline points="16.5 9.4 7.5 4.21 7.5 14.03 16.5 19.22 16.5 9.4"></polyline><polygon points="12 22.08 12 12 3 6.81 3 17 12 22.08"></polygon><polygon points="12 12 21 6.81 12 1.58 3 6.81 12 12"></polygon><polyline points="16.5 4.21 7.5 9.4 7.5 19.22"></polyline></svg>
+        </div>
+        <div>
+          <div class="v2-stat-value">120+</div>
+          <div class="v2-stat-label">Premium Products</div>
+        </div>
+      </div>
+      <div class="v2-stat-item">
+        <div class="v2-stat-icon" style="display:flex;align-items:center;">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#D9F95D"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+        </div>
+        <div>
+          <div class="v2-stat-value">2.5M+</div>
+          <div class="v2-stat-label">Happy Customers</div>
+        </div>
+      </div>
+      <div class="v2-stat-item">
+        <div class="v2-stat-icon" style="display:flex;align-items:center;">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#D9F95D"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+        </div>
+        <div>
+          <div class="v2-stat-value">98%</div>
+          <div class="v2-stat-label">Satisfaction Rate</div>
+        </div>
+      </div>
+      <div class="v2-stat-item">
+        <div class="v2-stat-icon" style="display:flex;align-items:center;">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#D9F95D"><path d="M3 18v-6a9 9 0 0 1 18 0v6"></path><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path></svg>
+        </div>
+        <div>
+          <div class="v2-stat-value">24/7</div>
+          <div class="v2-stat-label">Expert Support</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     COMPARISON SECTION
+     ============================================================ -->
+<section class="comparison-section" id="compare" aria-labelledby="compare-title">
+  <div class="container">
+    <header class="section-header">
+      <span class="section-eyebrow">Compare</span>
+      <h2 class="section-title" id="compare-title">Premium vs. Standard</h2>
+      <p class="section-subtitle">See what sets our premium lineup apart from the standard collection.</p>
+    </header>
+    <table class="compare-table" role="table" aria-label="Feature comparison table">
+      <thead>
+        <tr>
+          <th scope="col">Feature</th>
+          <th scope="col">Standard</th>
+          <th scope="col" class="highlight">Premium</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Active Noise Cancellation</td>
+          <td><span class="cross">○</span></td>
+          <td class="highlight"><span class="check">✓</span></td>
+        </tr>
+        <tr>
+          <td>Spatial Audio</td>
+          <td><span class="cross">○</span></td>
+          <td class="highlight"><span class="check">✓</span></td>
+        </tr>
+        <tr>
+          <td>Hi-Res Audio Certified</td>
+          <td><span class="cross">○</span></td>
+          <td class="highlight"><span class="check">✓</span></td>
+        </tr>
+        <tr>
+          <td>Battery Life</td>
+          <td>20–25 hours</td>
+          <td class="highlight">30–50 hours</td>
+        </tr>
+        <tr>
+          <td>Premium Material Finish</td>
+          <td><span class="cross">○</span></td>
+          <td class="highlight"><span class="check">✓</span></td>
+        </tr>
+        <tr>
+          <td>Transparency Mode</td>
+          <td><span class="cross">○</span></td>
+          <td class="highlight"><span class="check">✓</span></td>
+        </tr>
+        <tr>
+          <td>Fast Charging</td>
+          <td><span class="check">✓</span></td>
+          <td class="highlight"><span class="check">✓</span></td>
+        </tr>
+        <tr>
+          <td>2-Year Warranty</td>
+          <td><span class="check">✓</span></td>
+          <td class="highlight"><span class="check">✓</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============================================================
+     CUSTOMER REVIEWS
+     ============================================================ -->
+<section class="section bg-white" aria-labelledby="reviews-title">
+  <div class="container">
+    <header class="section-header">
+      <span class="section-eyebrow">Customer Stories</span>
+      <h2 class="section-title" id="reviews-title">What Our Customers Say</h2>
+      <p class="section-subtitle">Real experiences from real NovaTone customers.</p>
+    </header>
+    <div class="reviews-grid">
+      <article class="review-card">
+        <div class="review-quote" aria-hidden="true">"</div>
+        <p class="review-text">The Air Pro has completely changed how I work from home. The ANC is genuinely impressive — I barely hear my surroundings. Battery life is outstanding too. Worth every penny.</p>
+        <div class="review-author">
+          <div class="review-avatar" style="background:linear-gradient(135deg,#4F46E5,#818CF8)" aria-hidden="true">A</div>
+          <div>
+            <div class="review-name">Arjun Mehta</div>
+            <div class="review-role">Product Designer, Mumbai</div>
+          </div>
+        </div>
+        <div class="stars" aria-label="5 star rating" style="margin-top:12px">★★★★★</div>
+      </article>
+
+      <article class="review-card">
+        <div class="review-quote" aria-hidden="true">"</div>
+        <p class="review-text">I bought the Sport Beat for my morning runs and it's been a game changer. They stay secure even during intense workouts, and the sound quality is far better than anything else I've tried at this price point.</p>
+        <div class="review-author">
+          <div class="review-avatar" style="background:linear-gradient(135deg,#22C55E,#16A34A)" aria-hidden="true">S</div>
+          <div>
+            <div class="review-name">Sophia Chen</div>
+            <div class="review-role">Marathon Runner, Bengaluru</div>
+          </div>
+        </div>
+        <div class="stars" aria-label="5 star rating" style="margin-top:12px">★★★★★</div>
+      </article>
+
+      <article class="review-card">
+        <div class="review-quote" aria-hidden="true">"</div>
+        <p class="review-text">The Studio X is my go-to for late-night music sessions. The soundstage is wide and the bass response is tight — not boomy. You can hear details in music you didn't know existed. Genuinely studio-quality listening.</p>
+        <div class="review-author">
+          <div class="review-avatar" style="background:linear-gradient(135deg,#F59E0B,#D97706)" aria-hidden="true">R</div>
+          <div>
+            <div class="review-name">Rohan Kapoor</div>
+            <div class="review-role">Music Producer, Delhi</div>
+          </div>
+        </div>
+        <div class="stars" aria-label="5 star rating" style="margin-top:12px">★★★★★</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FAQ
+     ============================================================ -->
+<section class="section" id="support" aria-labelledby="faq-title">
+  <div class="container">
+    <header class="section-header">
+      <span class="section-eyebrow">Support</span>
+      <h2 class="section-title" id="faq-title">Frequently Asked Questions</h2>
+    </header>
+    <div class="faq-list" role="list">
+      <div class="faq-item" role="listitem">
+        <button class="faq-q" aria-expanded="false">
+          What is NovaTone's return policy?
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a">We offer a full 30-day return window on all products. If you're not satisfied for any reason, simply return the product in its original condition and packaging for a full refund — no questions asked.</div>
+      </div>
+      <div class="faq-item" role="listitem">
+        <button class="faq-q" aria-expanded="false">
+          Do NovaTone products come with a warranty?
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a">Yes. Every NovaTone product comes with a 2-year manufacturer's warranty covering defects in materials and workmanship. Our warranty does not cover physical damage or water damage beyond the rated IP rating.</div>
+      </div>
+      <div class="faq-item" role="listitem">
+        <button class="faq-q" aria-expanded="false">
+          Are NovaTone products compatible with all devices?
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a">All NovaTone wireless products use standard Bluetooth connectivity and are compatible with iOS, Android, Windows, and macOS devices. Spatial Audio features are optimized for iOS and macOS.</div>
+      </div>
+      <div class="faq-item" role="listitem">
+        <button class="faq-q" aria-expanded="false">
+          How long does shipping take?
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a">Standard shipping takes 3–5 business days. Expedited shipping (1–2 business days) is available at checkout. Orders over $49 qualify for free standard shipping.</div>
+      </div>
+      <div class="faq-item" role="listitem">
+        <button class="faq-q" aria-expanded="false">
+          Can I update the firmware on my NovaTone device?
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a">Yes! All NovaTone devices support over-the-air firmware updates via the NovaTone companion app (available on iOS and Android), ensuring your device always has the latest features and improvements.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     NEWSLETTER
+     ============================================================ -->
+<div class="newsletter-section" role="complementary" aria-labelledby="newsletter-title">
+  <div class="container">
+    <h2 class="newsletter-title" id="newsletter-title">Stay in the Loop</h2>
+    <p class="newsletter-sub">Get early access to new launches, exclusive offers, and audio tips — delivered to your inbox.</p>
+    <form class="newsletter-form" aria-label="Newsletter signup">
+      <label for="newsletter-email" class="hidden">Email address</label>
+      <input type="email" id="newsletter-email" class="newsletter-input" placeholder="Enter your email address" required aria-required="true">
+      <button type="submit" class="btn-newsletter" aria-label="Subscribe to newsletter">Subscribe</button>
+    </form>
+  </div>
+</div>
+
+<!-- ============================================================
+     GALLERY
+     ============================================================ -->
+<section class="section bg-white" aria-labelledby="gallery-title">
+  <div class="container">
+    <header class="section-header">
+      <span class="section-eyebrow">@NovaToneAudio</span>
+      <h2 class="section-title" id="gallery-title">Life in Sound</h2>
+      <p class="section-subtitle">Follow along on our journey — real people, real audio, real moments.</p>
+    </header>
+    <div class="gallery-grid" role="list" aria-label="Instagram-style gallery">
+      <div class="gallery-item" role="listitem">
+        <img src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=600&h=600&q=80" alt="Person wearing NovaTone Earbuds" style="width:100%;height:100%;object-fit:cover;display:block;">
+        <div class="gallery-overlay" aria-hidden="true">♡</div>
+      </div>
+      <div class="gallery-item" role="listitem">
+        <img src="https://images.unsplash.com/photo-1556196148-1fb724238998?auto=format&fit=crop&w=600&h=600&q=80" alt="Sleek headphones on desk" style="width:100%;height:100%;object-fit:cover;display:block;">
+        <div class="gallery-overlay" aria-hidden="true">♡</div>
+      </div>
+      <div class="gallery-item" role="listitem">
+        <img src="https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?auto=format&fit=crop&w=600&h=600&q=80" alt="Runner training outdoors" style="width:100%;height:100%;object-fit:cover;display:block;">
+        <div class="gallery-overlay" aria-hidden="true">♡</div>
+      </div>
+      <div class="gallery-item" role="listitem">
+        <img src="https://images.unsplash.com/photo-1545454675-3531b543be5d?auto=format&fit=crop&w=600&h=600&q=80" alt="Modern home audio setup" style="width:100%;height:100%;object-fit:cover;display:block;">
+        <div class="gallery-overlay" aria-hidden="true">♡</div>
+      </div>
+      <div class="gallery-item" role="listitem">
+        <img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=600&h=600&q=80" alt="Music producer in studio" style="width:100%;height:100%;object-fit:cover;display:block;">
+        <div class="gallery-overlay" aria-hidden="true">♡</div>
+      </div>
+      <div class="gallery-item" role="listitem">
+        <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=600&h=600&q=80" alt="Vibrant music concert crowd" style="width:100%;height:100%;object-fit:cover;display:block;">
+        <div class="gallery-overlay" aria-hidden="true">♡</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="footer" role="contentinfo" id="about">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">Nova<span>Tone</span></div>
+        <p class="footer-desc">Hear Every Detail. Premium wireless audio engineered for the modern listener. Designed with purpose, built to last.</p>
+        <div class="footer-social" aria-label="Social media links" style="display:flex;gap:12px;margin-top:16px;">
+          <a href="#" class="social-btn" aria-label="Instagram" style="display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:rgba(99,102,241,0.05);color:#6366F1;transition:all 0.3s ease;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+          </a>
+          <a href="#" class="social-btn" aria-label="Twitter / X" style="display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:rgba(99,102,241,0.05);color:#6366F1;transition:all 0.3s ease;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"></path></svg>
+          </a>
+          <a href="#" class="social-btn" aria-label="YouTube" style="display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:rgba(99,102,241,0.05);color:#6366F1;transition:all 0.3s ease;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
+          </a>
+          <a href="#" class="social-btn" aria-label="LinkedIn" style="display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:rgba(99,102,241,0.05);color:#6366F1;transition:all 0.3s ease;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Products</div>
+        <nav class="footer-links" aria-label="Products navigation">
+          <a href="product-detail.html?id=1">Lite Buds</a>
+          <a href="product-detail.html?id=2">Air Pro</a>
+          <a href="product-detail.html?id=3">Studio X</a>
+          <a href="product-detail.html?id=4">Sport Beat</a>
+          <a href="product-detail.html?id=5">Max ANC</a>
+          <a href="product-detail.html?id=6">Home Speaker</a>
+        </nav>
+      </div>
+      <div>
+        <div class="footer-col-title">Support</div>
+        <nav class="footer-links" aria-label="Support navigation">
+          <a href="#">Help Center</a>
+          <a href="#">Warranty</a>
+          <a href="#">Returns</a>
+          <a href="#">Shipping Info</a>
+          <a href="#">Contact Us</a>
+        </nav>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <nav class="footer-links" aria-label="Company navigation">
+          <a href="#">About Us</a>
+          <a href="#">Careers</a>
+          <a href="#">Press</a>
+          <a href="#">Partners</a>
+          <a href="#">Blog</a>
+        </nav>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2025 NovaTone Audio. All rights reserved.</div>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Cookie Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+<script>
+  // Render products grid
+  const grid = document.getElementById('productsGrid');
+  if (grid) {
+    grid.innerHTML = PRODUCTS.map(p => generateProductCard(p)).join('');
+    initRipple();
+  }
+
+  // Update quick view modal detail link
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('[onclick*="QuickView.open"]');
+    if (btn) {
+      const idMatch = btn.getAttribute('onclick').match(/QuickView\.open\((\d+)\)/);
+      if (idMatch) {
+        const link = document.querySelector('.modal-detail-link');
+        if (link) link.href = `product-detail.html?id=${idMatch[1]}`;
+      }
+    }
+  });
+</script>
+</body>
+</html>

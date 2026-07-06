@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout — NovaTone Audio</title>
+  <meta name="description" content="Complete your NovaTone Audio purchase securely. Fast, safe checkout with multiple payment options.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/svg+xml" href="assets/novatone-mark.svg">
+  <style>
+    .checkout-page { padding-top: calc(var(--nav-h) + 32px); padding-bottom: 80px; min-height: 100vh; }
+
+    .card-number-group { position:relative; }
+    .card-icon { position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:20px; }
+
+    .upi-options { display:flex;gap:12px;flex-wrap:wrap;margin-top:12px; }
+    .upi-app-btn {
+      display:flex;align-items:center;gap:8px;padding:10px 16px;
+      border-radius:var(--radius-sm);border:1.5px solid var(--border);
+      font-size:13px;font-weight:600;cursor:pointer;transition:all var(--transition);
+      background:var(--card);
+    }
+    .upi-app-btn:hover, .upi-app-btn.active { border-color:var(--secondary);color:var(--secondary); }
+    .upi-app-btn .icon { font-size:18px; }
+
+    .billing-same { display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500;cursor:pointer;padding:12px 0; }
+    .billing-same input { accent-color:var(--secondary);width:18px;height:18px;cursor:pointer; }
+
+    .security-badges {
+      display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+      padding:16px;background:var(--bg);border-radius:var(--radius-md);
+      margin-top:16px;border:1px solid var(--border);
+    }
+    .security-badge { display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--muted); }
+
+    /* Summary sidebar */
+    .checkout-summary-card {
+      background:var(--card);border-radius:var(--radius-lg);
+      padding:24px;border:1px solid var(--border);
+      position:sticky;top:calc(var(--nav-h) + 16px);
+    }
+    .summary-item { display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border); }
+    .summary-item:last-of-type { border-bottom:none; }
+    .summary-item-img {
+      width:48px;height:48px;border-radius:var(--radius-sm);
+      overflow:hidden;flex-shrink:0;
+    }
+    .summary-item-img img { width:100%;height:100%;object-fit:cover; }
+    .summary-item-name { font-size:13px;font-weight:600;flex:1; }
+    .summary-item-qty { font-size:12px;color:var(--muted); }
+    .summary-item-price { font-size:14px;font-weight:700; }
+
+    .place-order-btn {
+      width:100%;justify-content:center;
+      background:linear-gradient(135deg,var(--secondary),#6D28D9);
+      font-size:16px;padding:16px;margin-top:20px;
+    }
+    .place-order-btn:hover { background:linear-gradient(135deg,#4338CA,#5B21B6); }
+
+    /* Progress */
+    .checkout-progress { max-width:400px;margin:0 auto 48px; }
+
+    .form-row-2 { display:grid;grid-template-columns:1fr 1fr;gap:12px; }
+    @media(max-width:600px) { .form-row-2 { grid-template-columns:1fr; } }
+
+    /* Card form */
+    .card-form { display:flex;flex-direction:column;gap:12px;margin-top:16px;padding:16px;background:var(--bg);border-radius:var(--radius-md);border:1px solid var(--border); }
+    .card-form.hidden { display:none; }
+
+    /* Expiry / CVV row */
+    .card-row-2 { display:grid;grid-template-columns:1fr 1fr;gap:12px; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="navbar" role="navigation" aria-label="Main navigation">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo">Nova<span>Tone</span></a>
+    <div class="nav-actions">
+      <a href="cart.html" class="nav-icon-btn cart-btn" aria-label="Cart">
+        🛒 <span class="cart-count">0</span>
+      </a>
+      <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<main class="checkout-page" aria-labelledby="checkout-heading">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">Home</a>
+      <span class="sep">/</span>
+      <a href="cart.html">Cart</a>
+      <span class="sep">/</span>
+      <span>Checkout</span>
+    </nav>
+
+    <h1 id="checkout-heading" style="font-size:clamp(24px,4vw,40px);font-weight:900;letter-spacing:-1.5px;margin-bottom:8px">Checkout</h1>
+    <p style="color:var(--muted);margin-bottom:40px">Complete your order securely in just a few steps.</p>
+
+    <!-- Progress -->
+    <div class="checkout-progress" role="progressbar" aria-label="Checkout progress" aria-valuenow="1" aria-valuemin="1" aria-valuemax="3">
+      <div class="progress-bar">
+        <div class="progress-step active">
+          <div class="step-circle">1</div>
+          <div class="step-label">Details</div>
+        </div>
+        <div class="step-line"></div>
+        <div class="progress-step">
+          <div class="step-circle">2</div>
+          <div class="step-label">Delivery</div>
+        </div>
+        <div class="step-line"></div>
+        <div class="progress-step">
+          <div class="step-circle">3</div>
+          <div class="step-label">Payment</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="checkout-grid">
+      <!-- LEFT: Forms -->
+      <div>
+        <!-- Contact Info -->
+        <div class="form-section" id="section-contact">
+          <div class="form-section-title">
+            <div class="step-num" aria-hidden="true">1</div>
+            Contact Information
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" class="form-input" placeholder="you@example.com" required aria-required="true" autocomplete="email">
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" class="form-input" placeholder="+91 98765 43210" autocomplete="tel">
+          </div>
+        </div>
+
+        <!-- Shipping Address -->
+        <div class="form-section" id="section-shipping">
+          <div class="form-section-title">
+            <div class="step-num" aria-hidden="true">2</div>
+            Shipping Address
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="firstName">First Name</label>
+              <input type="text" id="firstName" class="form-input" placeholder="Arjun" required autocomplete="given-name">
+            </div>
+            <div class="form-group">
+              <label for="lastName">Last Name</label>
+              <input type="text" id="lastName" class="form-input" placeholder="Mehta" required autocomplete="family-name">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="address1">Address Line 1</label>
+            <input type="text" id="address1" class="form-input" placeholder="123 Main Street" required autocomplete="address-line1">
+          </div>
+          <div class="form-group">
+            <label for="address2">Address Line 2 (Optional)</label>
+            <input type="text" id="address2" class="form-input" placeholder="Apartment, suite, floor…" autocomplete="address-line2">
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="city">City</label>
+              <input type="text" id="city" class="form-input" placeholder="Mumbai" required autocomplete="address-level2">
+            </div>
+            <div class="form-group">
+              <label for="pincode">PIN Code</label>
+              <input type="text" id="pincode" class="form-input" placeholder="400001" required autocomplete="postal-code">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="state">State</label>
+            <select id="state" class="form-input" autocomplete="address-level1">
+              <option value="">Select State</option>
+              <option>Maharashtra</option>
+              <option>Karnataka</option>
+              <option>Tamil Nadu</option>
+              <option>Delhi</option>
+              <option>Rajasthan</option>
+              <option>Gujarat</option>
+              <option>West Bengal</option>
+              <option>Uttar Pradesh</option>
+              <option>Telangana</option>
+              <option>Kerala</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Delivery Method -->
+        <div class="form-section">
+          <div class="form-section-title">
+            <div class="step-num" aria-hidden="true">3</div>
+            Delivery Method
+          </div>
+          <div class="delivery-options" role="radiogroup" aria-label="Delivery method">
+            <label class="delivery-option active" id="del-standard">
+              <div class="delivery-left">
+                <input type="radio" name="delivery" value="free" checked aria-label="Free standard shipping, 3 to 5 business days">
+                <div>
+                  <div style="font-weight:700;font-size:14px">Standard Shipping</div>
+                  <div style="font-size:12px;color:var(--muted)">3–5 business days</div>
+                </div>
+              </div>
+              <div class="delivery-right" style="color:var(--accent)">FREE</div>
+            </label>
+            <label class="delivery-option" id="del-express">
+              <div class="delivery-left">
+                <input type="radio" name="delivery" value="9.99" aria-label="Expedited shipping, 1 to 2 business days, $9.99">
+                <div>
+                  <div style="font-weight:700;font-size:14px">Expedited Shipping</div>
+                  <div style="font-size:12px;color:var(--muted)">1–2 business days</div>
+                </div>
+              </div>
+              <div class="delivery-right">$9.99</div>
+            </label>
+            <label class="delivery-option" id="del-overnight">
+              <div class="delivery-left">
+                <input type="radio" name="delivery" value="19.99" aria-label="Overnight shipping, $19.99">
+                <div>
+                  <div style="font-weight:700;font-size:14px">Overnight</div>
+                  <div style="font-size:12px;color:var(--muted)">Next business day</div>
+                </div>
+              </div>
+              <div class="delivery-right">$19.99</div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Payment -->
+        <div class="form-section">
+          <div class="form-section-title">
+            <div class="step-num" aria-hidden="true">4</div>
+            Payment Method
+          </div>
+
+          <div class="payment-methods" role="radiogroup" aria-label="Payment method">
+            <label class="payment-option active" id="pay-card" onclick="selectPayment('card')">
+              <input type="radio" name="payment" value="card" checked aria-label="Credit or Debit Card">
+              <span class="payment-icon" aria-hidden="true" style="display:flex;align-items:center"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg></span>
+              <span class="payment-label">Credit / Debit Card</span>
+            </label>
+            <label class="payment-option" id="pay-upi" onclick="selectPayment('upi')">
+              <input type="radio" name="payment" value="upi" aria-label="UPI">
+              <span class="payment-icon" aria-hidden="true" style="display:flex;align-items:center"><svg viewBox="0 0 40 24" width="32" height="20" fill="currentColor"><text x="20" y="18" font-family="Arial, sans-serif" font-weight="900" font-style="italic" font-size="16" text-anchor="middle">UPI</text></svg></span>
+              <span class="payment-label">UPI</span>
+            </label>
+            <label class="payment-option" id="pay-paypal" onclick="selectPayment('paypal')">
+              <input type="radio" name="payment" value="paypal" aria-label="PayPal">
+              <span class="payment-icon" aria-hidden="true" style="display:flex;align-items:center"><svg viewBox="0 0 24 24" width="20" height="20" fill="#00457C"><path d="M7.07 21.33H2.47a.64.64 0 0 1-.63-.74L4.94.9C5.02.38 5.47 0 6 0h7.46c2.57 0 4.58.54 5.69 1.81 1.01 1.15 1.3 2.42 1.01 4.28-.02.15-.05.29-.08.44-.98 5.05-4.35 6.79-8.65 6.79h-2.19c-.52 0-.97.38-1.05.89l-1.13 7.11a.64.64 0 0 1-.63.54z"/></svg></span>
+              <span class="payment-label">PayPal</span>
+            </label>
+            <label class="payment-option" id="pay-apple" onclick="selectPayment('apple')">
+              <input type="radio" name="payment" value="apple" aria-label="Apple Pay">
+              <span class="payment-icon" aria-hidden="true" style="display:flex;align-items:center"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.05 2.26.68 2.92.68.61 0 1.83-.8 3.32-.69 1.52.07 2.76.69 3.54 1.77-3.08 1.73-2.55 5.76.43 6.94-1.08 2.37-2.32 4.19-4.21 4.27zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.43 2.5-1.92 4.49-3.74 4.25z"/></svg></span>
+              <span class="payment-label">Apple Pay</span>
+            </label>
+            <label class="payment-option" id="pay-google" onclick="selectPayment('google')">
+              <input type="radio" name="payment" value="google" aria-label="Google Pay">
+              <span class="payment-icon" aria-hidden="true" style="display:flex;align-items:center"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg></span>
+              <span class="payment-label">Google Pay</span>
+            </label>
+          </div>
+
+          <!-- Card form -->
+          <div class="card-form" id="cardForm">
+            <div class="form-group" style="margin-bottom:0">
+              <label for="cardName">Cardholder Name</label>
+              <input type="text" id="cardName" class="form-input" placeholder="Arjun Mehta" autocomplete="cc-name">
+            </div>
+            <div class="form-group card-number-group" style="margin-bottom:0">
+              <label for="cardNumber">Card Number</label>
+              <input type="text" id="cardNumber" class="form-input" placeholder="1234 5678 9012 3456" maxlength="19" autocomplete="cc-number">
+              <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg></span>
+            </div>
+            <div class="card-row-2">
+              <div class="form-group" style="margin-bottom:0">
+                <label for="cardExpiry">Expiry Date</label>
+                <input type="text" id="cardExpiry" class="form-input" placeholder="MM / YY" maxlength="7" autocomplete="cc-exp">
+              </div>
+              <div class="form-group" style="margin-bottom:0">
+                <label for="cardCvv">CVV</label>
+                <input type="password" id="cardCvv" class="form-input" placeholder="•••" maxlength="4" autocomplete="cc-csc">
+              </div>
+            </div>
+          </div>
+
+          <!-- UPI form -->
+          <div id="upiForm" class="card-form hidden">
+            <div class="form-group" style="margin-bottom:0">
+              <label for="upiId">UPI ID</label>
+              <input type="text" id="upiId" class="form-input" placeholder="yourname@upi">
+            </div>
+            <div style="font-size:12px;color:var(--muted)">Or pay with:</div>
+            <div class="upi-options" role="group" aria-label="UPI apps">
+              <button class="upi-app-btn" type="button" aria-label="Pay with Google Pay"><span class="icon" style="display:flex;align-items:center"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg></span> GPay</button>
+              <button class="upi-app-btn" type="button" aria-label="Pay with PhonePe"><span class="icon" style="display:flex;align-items:center"><svg viewBox="0 0 24 24" width="18" height="18" fill="#6739B7"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm2 14v-2.5c0-1.66-1.34-3-3-3h-1.5v-2h1.5c1.1 0 2-.9 2-2s-.9-2-2-2h-3v8.5c0 .28.22.5.5.5h1.5v3h2z"/></svg></span> PhonePe</button>
+              <button class="upi-app-btn" type="button" aria-label="Pay with Paytm"><span class="icon" style="display:flex;align-items:center"><svg viewBox="0 0 40 24" width="28" height="18" fill="#00BAF2"><text x="20" y="16" font-family="Arial, sans-serif" font-weight="900" font-style="italic" font-size="13" text-anchor="middle">Paytm</text></svg></span> Paytm</button>
+            </div>
+          </div>
+
+          <!-- Billing address toggle -->
+          <label class="billing-same">
+            <input type="checkbox" id="billingSame" checked aria-label="Billing address same as shipping">
+            Billing address is the same as shipping address
+          </label>
+
+          <!-- Billing form (hidden by default) -->
+          <div id="billingForm" style="display:none">
+            <div style="font-size:14px;font-weight:700;margin-bottom:12px">Billing Address</div>
+            <div class="form-group">
+              <label for="billingAddress">Billing Address</label>
+              <input type="text" id="billingAddress" class="form-input" placeholder="123 Main Street">
+            </div>
+          </div>
+        </div>
+
+        <!-- Security badges -->
+        <div class="security-badges" role="list" aria-label="Security certifications">
+          <div class="security-badge" role="listitem"><span aria-hidden="true">🔒</span> 256-bit SSL</div>
+          <div class="security-badge" role="listitem"><span aria-hidden="true">🛡️</span> PCI Compliant</div>
+          <div class="security-badge" role="listitem"><span aria-hidden="true">✓</span> Verified Seller</div>
+          <div class="security-badge" role="listitem"><span aria-hidden="true">↩️</span> 30-Day Returns</div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT: Summary -->
+      <div class="checkout-summary-card" role="complementary" aria-label="Order summary">
+        <h2 style="font-size:18px;font-weight:700;margin-bottom:20px">Order Summary</h2>
+
+        <div id="checkoutItems" role="list" aria-label="Items in your order"></div>
+
+        <div style="border-top:1px solid var(--border);margin:16px 0"></div>
+
+        <div class="summary-row">
+          <span class="label">Subtotal</span>
+          <span class="value" id="coSubtotal">$0</span>
+        </div>
+        <div class="summary-row">
+          <span class="label">Shipping</span>
+          <span class="value" id="coShipping" style="color:var(--accent)">FREE</span>
+        </div>
+        <div class="summary-row">
+          <span class="label">Tax (8%)</span>
+          <span class="value" id="coTax">$0</span>
+        </div>
+        <div class="summary-row total">
+          <span class="label">Total</span>
+          <span class="value" id="coTotal">$0</span>
+        </div>
+
+        <button class="btn btn-primary place-order-btn" id="placeOrderBtn" aria-label="Place order and complete purchase">
+          🔒 Place Order
+        </button>
+
+        <p style="font-size:11px;color:var(--muted);text-align:center;margin-top:12px;line-height:1.5">
+          By placing your order, you agree to our <a href="#" style="color:var(--secondary)">Terms of Service</a> and <a href="#" style="color:var(--secondary)">Privacy Policy</a>.
+        </p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="app.js"></script>
+<script>
+  // Render order summary
+  function renderCheckoutSummary() {
+    const cart = State.cart;
+    const subtotal = State.getCartTotal();
+    const tax = subtotal * 0.08;
+    const total = subtotal + tax;
+
+    document.getElementById('checkoutItems').innerHTML = cart.map(item => `
+      <div class="summary-item" role="listitem">
+        <div class="summary-item-img" style="background:${item.imgGrad || 'var(--bg)'}">
+          ${item.img ? `<img src="${item.img}" alt="${item.name}" onerror="this.style.display='none'">` : ''}
+        </div>
+        <div style="flex:1">
+          <div class="summary-item-name">${item.name}</div>
+          <div class="summary-item-qty">${item.color} · Qty: ${item.qty}</div>
+        </div>
+        <div class="summary-item-price">$${(item.price * item.qty).toFixed(2)}</div>
+      </div>
+    `).join('');
+
+    document.getElementById('coSubtotal').textContent = `$${subtotal.toFixed(2)}`;
+    document.getElementById('coTax').textContent = `$${tax.toFixed(2)}`;
+    document.getElementById('coTotal').textContent = `$${total.toFixed(2)}`;
+  }
+
+  // Payment method toggle
+  function selectPayment(method) {
+    document.querySelectorAll('.payment-option').forEach(el => el.classList.remove('active'));
+    document.getElementById(`pay-${method}`).classList.add('active');
+
+    const cardForm = document.getElementById('cardForm');
+    const upiForm = document.getElementById('upiForm');
+    cardForm.classList.toggle('hidden', method !== 'card');
+    upiForm.classList.toggle('hidden', method !== 'upi');
+  }
+
+  // Delivery option styling
+  document.querySelectorAll('[name="delivery"]').forEach(radio => {
+    radio.addEventListener('change', () => {
+      document.querySelectorAll('.delivery-option').forEach(el => el.classList.remove('active'));
+      radio.closest('.delivery-option').classList.add('active');
+
+      const val = radio.value;
+      document.getElementById('coShipping').textContent = val === 'free' ? 'FREE' : `$${val}`;
+      document.getElementById('coShipping').style.color = val === 'free' ? 'var(--accent)' : 'var(--text)';
+    });
+  });
+
+  // Billing address toggle
+  document.getElementById('billingSame').addEventListener('change', (e) => {
+    document.getElementById('billingForm').style.display = e.target.checked ? 'none' : 'block';
+  });
+
+  // Card number formatting
+  document.getElementById('cardNumber')?.addEventListener('input', (e) => {
+    let val = e.target.value.replace(/\D/g, '').slice(0, 16);
+    e.target.value = val.replace(/(.{4})/g, '$1 ').trim();
+  });
+
+  // Expiry formatting
+  document.getElementById('cardExpiry')?.addEventListener('input', (e) => {
+    let val = e.target.value.replace(/\D/g, '').slice(0, 4);
+    if (val.length >= 2) val = val.slice(0, 2) + ' / ' + val.slice(2);
+    e.target.value = val;
+  });
+
+  // Place order
+  document.getElementById('placeOrderBtn').addEventListener('click', () => {
+    const email = document.getElementById('email').value;
+    const firstName = document.getElementById('firstName').value;
+    const lastName = document.getElementById('lastName').value;
+    const address1 = document.getElementById('address1').value;
+    const city = document.getElementById('city').value;
+    const pincode = document.getElementById('pincode').value;
+
+    if (!email || !firstName || !lastName || !address1 || !city || !pincode) {
+      Toast.show('Please fill in all required fields.', 'error', '⚠️');
+      return;
+    }
+
+    // Store order data
+    const orderNum = 'NV-' + Math.random().toString(36).substr(2,9).toUpperCase();
+    const orderData = {
+      orderNumber: orderNum,
+      items: State.cart,
+      total: State.getCartTotal() * 1.08,
+      address: `${firstName} ${lastName}, ${address1}, ${city} ${pincode}`,
+      estimatedDelivery: new Date(Date.now() + 4 * 24 * 60 * 60 * 1000).toLocaleDateString('en-IN', { weekday:'long', month:'long', day:'numeric' })
+    };
+    localStorage.setItem('nt_order', JSON.stringify(orderData));
+
+    // Clear cart
+    State.cart = [];
+    State.save();
+
+    // Navigate to confirmation
+    window.location.href = 'confirmation.html';
+  });
+
+  renderCheckoutSummary();
+</script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#374151"/>
+      <stop offset="100%" style="stop-color:#1f2937"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#6B7280;stop-opacity:0.4"/>
+      <stop offset="100%" style="stop-color:#374151;stop-opacity:0"/>
+    </radialGradient>
+    <filter id="shadow">
+      <feDropShadow dx="0" dy="15" stdDeviation="15" flood-color="#000" flood-opacity="0.5"/>
+    </filter>
+    <linearGradient id="cup" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#374151"/>
+      <stop offset="100%" style="stop-color:#111827"/>
+    </linearGradient>
+    <linearGradient id="band" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#4B5563"/>
+      <stop offset="100%" style="stop-color:#1f2937"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" style="stop-color:#ffffff;stop-opacity:0.15"/>
+      <stop offset="100%" style="stop-color:#ffffff;stop-opacity:0"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg)"/>
+  <circle cx="200" cy="200" r="160" fill="url(#glow)"/>
+  <!-- Headband arc -->
+  <path d="M 110 200 C 110 100 290 100 290 200" stroke="url(#band)" stroke-width="18" fill="none" stroke-linecap="round" filter="url(#shadow)"/>
+  <!-- Headband cushion -->
+  <path d="M 148 150 C 148 120 252 120 252 150" stroke="#6B7280" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <!-- Left cup -->
+  <ellipse cx="110" cy="220" rx="45" ry="55" fill="url(#cup)" filter="url(#shadow)"/>
+  <ellipse cx="110" cy="220" rx="45" ry="55" fill="url(#shine)"/>
+  <ellipse cx="110" cy="220" rx="30" ry="38" fill="rgba(0,0,0,0.3)"/>
+  <ellipse cx="110" cy="218" rx="18" ry="22" fill="#1a1a2e" opacity="0.8"/>
+  <!-- Left cup NT logo -->
+  <text x="110" y="225" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="rgba(255,255,255,0.4)" text-anchor="middle">NT</text>
+  <!-- Right cup -->
+  <ellipse cx="290" cy="220" rx="45" ry="55" fill="url(#cup)" filter="url(#shadow)"/>
+  <ellipse cx="290" cy="220" rx="45" ry="55" fill="url(#shine)"/>
+  <ellipse cx="290" cy="220" rx="30" ry="38" fill="rgba(0,0,0,0.3)"/>
+  <ellipse cx="290" cy="218" rx="18" ry="22" fill="#1a1a2e" opacity="0.8"/>
+  <!-- Right cup controls -->
+  <circle cx="302" cy="214" r="4" fill="rgba(255,255,255,0.2)"/>
+  <circle cx="302" cy="226" r="4" fill="rgba(255,255,255,0.2)"/>
+  <!-- USB-C port -->
+  <rect x="279" y="268" width="22" height="5" rx="2.5" fill="rgba(255,255,255,0.15)"/>
+  <!-- Brand text -->
+  <text x="200" y="360" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="rgba(255,255,255,0.5)" text-anchor="middle" letter-spacing="3">STUDIO X</text>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">NovaTone mark</title>
+  <desc id="desc">A luminous N-shaped sound wave inside a rounded square.</desc>
+  <defs>
+    <linearGradient id="g" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#111827"/>
+      <stop offset="0.48" stop-color="#4F46E5"/>
+      <stop offset="1" stop-color="#14B8A6"/>
+    </linearGradient>
+    <filter id="s" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#4F46E5" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+  <rect x="6" y="6" width="52" height="52" rx="16" fill="url(#g)" filter="url(#s)"/>
+  <path d="M18 43V21l28 22V21" fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M21 32h5m12 0h5" fill="none" stroke="#D9F95D" stroke-width="4" stroke-linecap="round"/>
+</svg>

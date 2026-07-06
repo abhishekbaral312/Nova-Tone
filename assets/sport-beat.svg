@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#14532D"/>
+      <stop offset="100%" style="stop-color:#16A34A"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#22C55E;stop-opacity:0.4"/>
+      <stop offset="100%" style="stop-color:#14532D;stop-opacity:0"/>
+    </radialGradient>
+    <filter id="shadow">
+      <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#052e16" flood-opacity="0.6"/>
+    </filter>
+    <linearGradient id="bud" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1f2937"/>
+      <stop offset="100%" style="stop-color:#111827"/>
+    </linearGradient>
+    <linearGradient id="fin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#22C55E"/>
+      <stop offset="100%" style="stop-color:#15803D"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" style="stop-color:#ffffff;stop-opacity:0.2"/>
+      <stop offset="100%" style="stop-color:#ffffff;stop-opacity:0"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg)"/>
+  <circle cx="200" cy="200" r="170" fill="url(#glow)"/>
+  <!-- Left earbud -->
+  <ellipse cx="140" cy="190" rx="38" ry="50" fill="url(#bud)" filter="url(#shadow)" transform="rotate(-20, 140, 190)"/>
+  <ellipse cx="140" cy="190" rx="38" ry="50" fill="url(#shine)" transform="rotate(-20, 140, 190)"/>
+  <!-- Left ear fin -->
+  <path d="M 120 155 C 115 140 130 128 145 138" stroke="url(#fin)" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <!-- Left speaker mesh -->
+  <ellipse cx="138" cy="185" rx="16" ry="20" fill="rgba(0,0,0,0.4)" transform="rotate(-20, 138, 185)"/>
+  <!-- Left accent dots -->
+  <circle cx="150" cy="205" r="3" fill="#22C55E" opacity="0.9"/>
+
+  <!-- Right earbud -->
+  <ellipse cx="260" cy="190" rx="38" ry="50" fill="url(#bud)" filter="url(#shadow)" transform="rotate(20, 260, 190)"/>
+  <ellipse cx="260" cy="190" rx="38" ry="50" fill="url(#shine)" transform="rotate(20, 260, 190)"/>
+  <!-- Right ear fin -->
+  <path d="M 280 155 C 285 140 270 128 255 138" stroke="url(#fin)" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <!-- Right speaker mesh -->
+  <ellipse cx="262" cy="185" rx="16" ry="20" fill="rgba(0,0,0,0.4)" transform="rotate(20, 262, 185)"/>
+  <!-- Right LED -->
+  <circle cx="250" cy="205" r="3" fill="#22C55E" opacity="0.9"/>
+
+  <!-- Charging cable connector between buds -->
+  <path d="M 170 240 C 200 260 230 260 230 240" stroke="rgba(255,255,255,0.1)" stroke-width="2" fill="none" stroke-dasharray="4,4"/>
+
+  <text x="200" y="360" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="rgba(255,255,255,0.6)" text-anchor="middle" letter-spacing="3">SPORT BEAT</text>
+</svg>

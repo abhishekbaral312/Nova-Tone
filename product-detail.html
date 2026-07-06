@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="page-title">Product — NovaTone Audio</title>
+  <meta name="description" id="page-desc" content="Shop premium NovaTone Audio products.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/svg+xml" href="assets/novatone-mark.svg">
+  <style>
+    .pdp-page { padding-top: calc(var(--nav-h) + 32px); padding-bottom: 80px; }
+
+    /* Zoom overlay */
+    .zoom-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.9);
+      z-index: 3000;
+      align-items: center;
+      justify-content: center;
+    }
+    .zoom-overlay.open { display: flex; }
+    .zoom-overlay img { max-width: 90vw; max-height: 90vh; object-fit: contain; border-radius: var(--radius-lg); }
+    .zoom-close { position: absolute; top: 20px; right: 20px; color: #fff; font-size: 32px; cursor: pointer; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; }
+
+    /* Tabs */
+    .tab-bar { display: flex; gap: 0; border-bottom: 1px solid var(--border); margin-bottom: 24px; }
+    .tab-btn {
+      padding: 12px 20px; font-size: 14px; font-weight: 600; color: var(--muted);
+      border-bottom: 2px solid transparent; transition: all var(--transition); cursor: pointer;
+      background: none; border-left: none; border-right: none; border-top: none;
+    }
+    .tab-btn.active { color: var(--secondary); border-bottom-color: var(--secondary); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Review stars input */
+    .review-form { background: var(--bg); border-radius: var(--radius-md); padding: 24px; margin-top: 24px; border: 1px solid var(--border); }
+    .review-form-title { font-size: 16px; font-weight: 700; margin-bottom: 16px; }
+
+    /* What's in the box */
+    .box-contents { display: flex; flex-wrap: wrap; gap: 12px; }
+    .box-item {
+      display: flex; align-items: center; gap: 8px;
+      background: var(--bg); border-radius: var(--radius-sm); padding: 10px 14px;
+      font-size: 13px; font-weight: 600; border: 1px solid var(--border);
+    }
+    .box-item .icon { font-size: 18px; }
+
+    /* Shipping info */
+    .shipping-row { display: flex; align-items: flex-start; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+    .shipping-row:last-child { border-bottom: none; }
+    .shipping-row .icon { font-size: 22px; flex-shrink: 0; margin-top: 2px; }
+    .shipping-row .title { font-size: 14px; font-weight: 700; }
+    .shipping-row .sub { font-size: 13px; color: var(--muted); }
+
+    /* Related products */
+    .related-section { padding: 64px 0 0; }
+    .related-title { font-size: 24px; font-weight: 800; letter-spacing: -.5px; margin-bottom: 24px; }
+
+    /* Review card */
+    .pdp-review { padding: 20px 0; border-bottom: 1px solid var(--border); }
+    .pdp-review:last-child { border-bottom: none; }
+    .pdp-review-header { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .pdp-review-avatar {
+      width: 36px; height: 36px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; color: #fff; font-size: 14px; flex-shrink: 0;
+    }
+    .pdp-review-name { font-weight: 700; font-size: 14px; }
+    .pdp-review-date { font-size: 12px; color: var(--muted); }
+    .pdp-review-text { font-size: 14px; color: var(--muted); line-height: 1.7; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="navbar" role="navigation" aria-label="Main navigation">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo">Nova<span>Tone</span></a>
+    <div class="nav-links">
+      <a href="products.html">Products</a>
+      <a href="products.html">Collections</a>
+      <a href="index.html#support">Support</a>
+      <a href="index.html#about">About</a>
+    </div>
+    <div class="nav-actions">
+      <button class="nav-icon-btn search-btn" id="searchBtn" aria-label="Search">🔍</button>
+      <a href="#" class="nav-icon-btn" aria-label="Wishlist" id="headerWishlistBtn">🤍</a>
+      <a href="cart.html" class="nav-icon-btn cart-btn" aria-label="Cart">
+        🛒 <span class="cart-count">0</span>
+      </a>
+      <a href="#" class="btn-login">Login</a>
+      <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu">
+  <a href="index.html">Home</a>
+  <a href="products.html">Products</a>
+  <a href="cart.html">Cart</a>
+  <a href="#">Login</a>
+</div>
+
+<!-- Zoom overlay -->
+<div class="zoom-overlay" id="zoomOverlay" role="dialog" aria-modal="true" aria-label="Image zoom view">
+  <div class="zoom-close" id="zoomClose" role="button" aria-label="Close zoom" tabindex="0">✕</div>
+  <img id="zoomedImg" src="" alt="Zoomed product image">
+</div>
+
+<!-- PDP CONTENT -->
+<main class="pdp-page" id="pdpMain">
+  <div class="container">
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb" id="pdpBreadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">Home</a>
+      <span class="sep">/</span>
+      <a href="products.html">Products</a>
+      <span class="sep">/</span>
+      <span id="breadcrumbName">Loading…</span>
+    </nav>
+
+    <!-- Main Grid -->
+    <div class="pdp-grid">
+      <!-- Gallery -->
+      <div class="pdp-gallery" role="region" aria-label="Product gallery">
+        <div class="pdp-main-img" id="pdpMainImg" aria-label="Main product image">
+          <div id="pdpImgInner" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:120px"></div>
+        </div>
+        <div class="pdp-thumbs" id="pdpThumbs" role="list" aria-label="Product image thumbnails">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Info -->
+      <div class="pdp-info" id="pdpInfo">
+        <div class="pdp-category" id="pdpCategory"></div>
+        <h1 class="pdp-title" id="pdpTitle">Loading…</h1>
+        <div class="pdp-rating" id="pdpRating"></div>
+
+        <div class="pdp-price-row">
+          <div class="pdp-price" id="pdpPrice"></div>
+          <div class="pdp-price-old" id="pdpOldPrice"></div>
+        </div>
+
+        <!-- Features chips -->
+        <div class="pdp-features-grid" id="pdpFeatureChips"></div>
+
+        <!-- Color picker -->
+        <div>
+          <div class="pdp-section-label">Color — <span id="selectedColorName"></span></div>
+          <div class="color-swatches" id="colorSwatches" role="radiogroup" aria-label="Select color"></div>
+        </div>
+
+        <!-- Qty -->
+        <div style="margin-top:24px">
+          <div class="pdp-section-label">Quantity</div>
+          <div class="qty-selector">
+            <button class="qty-btn" id="qtyMinus" aria-label="Decrease quantity">−</button>
+            <span class="qty-value" id="qtyVal" aria-live="polite" aria-label="Quantity">1</span>
+            <button class="qty-btn" id="qtyPlus" aria-label="Increase quantity">+</button>
+          </div>
+        </div>
+
+        <!-- CTAs -->
+        <div class="pdp-ctas">
+          <button class="btn btn-primary" id="pdpAddCart" style="flex:1;justify-content:center" aria-label="Add to cart">
+            🛒 Add to Cart
+          </button>
+          <button class="btn btn-outline-dark" id="pdpWishlist" aria-label="Add to wishlist">🤍</button>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tab-bar" role="tablist" aria-label="Product details">
+          <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="tab-specs" id="tab-btn-specs">Specs</button>
+          <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-inbox" id="tab-btn-inbox">In the Box</button>
+          <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-shipping" id="tab-btn-shipping">Shipping</button>
+          <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-faq" id="tab-btn-faq">FAQ</button>
+        </div>
+
+        <!-- Tab: Specs -->
+        <div class="tab-panel active" id="tab-specs" role="tabpanel" aria-labelledby="tab-btn-specs">
+          <table class="specs-table" id="specsTable" aria-label="Product specifications">
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <!-- Tab: In the Box -->
+        <div class="tab-panel" id="tab-inbox" role="tabpanel" aria-labelledby="tab-btn-inbox">
+          <div class="box-contents" id="boxContents"></div>
+        </div>
+
+        <!-- Tab: Shipping -->
+        <div class="tab-panel" id="tab-shipping" role="tabpanel" aria-labelledby="tab-btn-shipping">
+          <div class="shipping-row">
+            <span class="icon" aria-hidden="true">🚚</span>
+            <div>
+              <div class="title">Free Standard Shipping</div>
+              <div class="sub">On all orders over $49. Estimated 3–5 business days.</div>
+            </div>
+          </div>
+          <div class="shipping-row">
+            <span class="icon" aria-hidden="true">⚡</span>
+            <div>
+              <div class="title">Expedited Shipping</div>
+              <div class="sub">1–2 business days available at checkout.</div>
+            </div>
+          </div>
+          <div class="shipping-row">
+            <span class="icon" aria-hidden="true">↩️</span>
+            <div>
+              <div class="title">30-Day Returns</div>
+              <div class="sub">Return in original packaging for a full refund.</div>
+            </div>
+          </div>
+          <div class="shipping-row">
+            <span class="icon" aria-hidden="true">🛡️</span>
+            <div>
+              <div class="title">2-Year Warranty</div>
+              <div class="sub">Covers manufacturing defects in materials and workmanship.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab: FAQ -->
+        <div class="tab-panel" id="tab-faq" role="tabpanel" aria-labelledby="tab-btn-faq">
+          <div class="accordion-item">
+            <button class="accordion-q">How do I pair this device? <i class="accordion-icon">+</i></button>
+            <div class="accordion-a">Open the charging case or power on the device. It will automatically enter pairing mode (indicated by a flashing light). Open Bluetooth settings on your device and select the product name.</div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-q">Can I use one earbud at a time? <i class="accordion-icon">+</i></button>
+            <div class="accordion-a">Yes. All NovaTone earbuds support single-earbud use. Simply remove one and it will automatically activate mono mode.</div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-q">Is the NovaTone app required? <i class="accordion-icon">+</i></button>
+            <div class="accordion-a">The NovaTone app is optional but recommended for the full experience — including EQ customization, firmware updates, and finding your device.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reviews Section -->
+    <section style="margin-top:64px;padding-top:48px;border-top:1px solid var(--border)" aria-labelledby="reviews-heading">
+      <h2 id="reviews-heading" style="font-size:24px;font-weight:800;letter-spacing:-.5px;margin-bottom:8px">Customer Reviews</h2>
+      <div style="display:flex;align-items:center;gap:16px;margin-bottom:32px;flex-wrap:wrap">
+        <div style="font-size:48px;font-weight:900;letter-spacing:-2px" id="avgRating">—</div>
+        <div>
+          <div class="stars" id="avgStars" style="font-size:22px"></div>
+          <div style="font-size:14px;color:var(--muted)" id="totalReviews"></div>
+        </div>
+      </div>
+      <div id="reviewsList"></div>
+    </section>
+
+    <!-- Related Products -->
+    <section class="related-section" aria-labelledby="related-heading">
+      <h2 class="related-title" id="related-heading">You May Also Like</h2>
+      <div class="related-scroll" id="relatedProducts" role="list" aria-label="Related products"></div>
+    </section>
+  </div>
+</main>
+
+<!-- Sticky Cart Bar -->
+<div class="sticky-cart-bar" id="stickyCartBar" role="complementary" aria-label="Sticky add to cart">
+  <div class="sticky-cart-info">
+    <span class="name" id="stickyName"></span>
+    <span class="price" id="stickyPrice"></span>
+  </div>
+  <button class="btn btn-primary" id="stickyAddBtn" aria-label="Add to cart">Add to Cart</button>
+</div>
+
+<script src="app.js"></script>
+<script>
+  const urlParams = new URLSearchParams(window.location.search);
+  const productId = parseInt(urlParams.get('id')) || 1;
+  const product = PRODUCTS.find(p => p.id === productId) || PRODUCTS[0];
+
+  // Track recently viewed
+  State.addRecentlyViewed(productId);
+
+  // Update page meta
+  document.getElementById('page-title').textContent = `${product.name} — NovaTone Audio`;
+  document.getElementById('page-desc').content = product.desc;
+  document.getElementById('breadcrumbName').textContent = product.name;
+
+  // Render product details
+  document.getElementById('pdpCategory').textContent = product.category;
+  document.getElementById('pdpTitle').textContent = product.name;
+  document.getElementById('pdpPrice').textContent = `$${product.price}`;
+  if (product.oldPrice) document.getElementById('pdpOldPrice').textContent = `$${product.oldPrice}`;
+
+  // Rating
+  document.getElementById('pdpRating').innerHTML = `
+    <span class="stars" aria-label="${product.rating} out of 5 stars">${'★'.repeat(Math.floor(product.rating))}${product.rating % 1 >= 0.5 ? '½' : ''}${'☆'.repeat(Math.max(0, 5 - Math.ceil(product.rating)))}</span>
+    <span style="font-size:14px;color:var(--muted);margin-left:8px">${product.rating} (${product.reviews} reviews)</span>
+  `;
+
+  // Main image
+  const imgInner = document.getElementById('pdpImgInner');
+  imgInner.parentElement.style.background = product.imgGrad;
+  if (product.img) {
+    imgInner.innerHTML = `<img src="${product.img}" alt="${product.name}" style="width:100%;height:100%;object-fit:cover" onerror="this.parentElement.textContent='🎧'">`;
+  } else {
+    imgInner.textContent = '🎧';
+  }
+
+  // Thumbnails (simulated with gradient variations)
+  const thumbsContainer = document.getElementById('pdpThumbs');
+  const thumbAngles = ['135deg', '45deg', '225deg'];
+  thumbsContainer.innerHTML = thumbAngles.map((angle, i) => {
+    const grad = product.imgGrad.replace('135deg', angle);
+    return `<div class="pdp-thumb ${i === 0 ? 'active' : ''}" role="listitem" style="background:${grad}"
+      tabindex="0" aria-label="Product view ${i+1}"
+      onclick="selectThumb(this, '${grad}')">
+      ${i === 0 && product.img ? `<img src="${product.img}" alt="Product view ${i+1}" onerror="this.style.display='none'">` : ''}
+    </div>`;
+  }).join('');
+
+  function selectThumb(el, gradient) {
+    document.querySelectorAll('.pdp-thumb').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('pdpMainImg').style.background = gradient;
+  }
+
+  // Zoom
+  document.getElementById('pdpMainImg').addEventListener('click', () => {
+    if (product.img) {
+      document.getElementById('zoomedImg').src = product.img;
+      document.getElementById('zoomedImg').style.display = 'block';
+    } else {
+      document.getElementById('zoomedImg').style.display = 'none';
+    }
+    document.getElementById('zoomOverlay').classList.add('open');
+  });
+  document.getElementById('zoomClose').addEventListener('click', () => {
+    document.getElementById('zoomOverlay').classList.remove('open');
+  });
+  document.getElementById('zoomOverlay').addEventListener('click', (e) => {
+    if (e.target === document.getElementById('zoomOverlay')) {
+      document.getElementById('zoomOverlay').classList.remove('open');
+    }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') document.getElementById('zoomOverlay').classList.remove('open');
+  });
+
+  // Feature chips
+  const featureIcons = { '0': '🔋', '1': '🎵', '2': '🔕', '3': '⚡', default: '✓' };
+  document.getElementById('pdpFeatureChips').innerHTML = product.features.slice(0, 3).map((f, i) => `
+    <div class="pdp-feature-chip">
+      <div class="chip-icon" aria-hidden="true">${i === 0 ? '🔋' : i === 1 ? '🎵' : '🔕'}</div>
+      <div class="chip-label">Feature</div>
+      <div class="chip-value">${f}</div>
+    </div>
+  `).join('');
+
+  // Color swatches
+  let selectedColor = product.colors[0];
+  document.getElementById('selectedColorName').textContent = selectedColor.name;
+  document.getElementById('colorSwatches').innerHTML = product.colors.map((c, i) => `
+    <div class="swatch ${i === 0 ? 'active' : ''}" style="background:${c.hex};width:36px;height:36px;border-radius:50%;cursor:pointer;"
+      role="radio" aria-checked="${i === 0}" aria-label="${c.name}" tabindex="0"
+      onclick="selectColor(this, '${c.name}')">
+    </div>
+  `).join('');
+
+  function selectColor(el, colorName) {
+    document.querySelectorAll('.swatch').forEach(s => { s.classList.remove('active'); s.setAttribute('aria-checked', 'false'); });
+    el.classList.add('active');
+    el.setAttribute('aria-checked', 'true');
+    selectedColor = product.colors.find(c => c.name === colorName);
+    document.getElementById('selectedColorName').textContent = colorName;
+  }
+
+  // Quantity
+  let qty = 1;
+  document.getElementById('qtyMinus').addEventListener('click', () => {
+    qty = Math.max(1, qty - 1);
+    document.getElementById('qtyVal').textContent = qty;
+  });
+  document.getElementById('qtyPlus').addEventListener('click', () => {
+    qty = Math.min(10, qty + 1);
+    document.getElementById('qtyVal').textContent = qty;
+  });
+
+  // Add to cart
+  function addToCart() {
+    State.addToCart(product.id, qty, selectedColor?.name);
+  }
+  document.getElementById('pdpAddCart').addEventListener('click', addToCart);
+
+  // Wishlist
+  let wishlisted = State.isWishlisted(product.id);
+  const wishBtn = document.getElementById('pdpWishlist');
+  wishBtn.textContent = wishlisted ? '❤️' : '🤍';
+  wishBtn.addEventListener('click', () => {
+    wishlisted = State.toggleWishlist(product.id);
+    wishBtn.textContent = wishlisted ? '❤️' : '🤍';
+    document.getElementById('headerWishlistBtn').textContent = wishlisted ? '❤️' : '🤍';
+  });
+
+  // Specs table
+  const specs = [
+    ['Driver Size', product.id <= 2 || product.id === 4 ? '10mm Dynamic Driver' : '40mm Dynamic Driver'],
+    ['Frequency Response', '20Hz – 20,000Hz'],
+    ['Battery Life', `${product.features.find(f => f.includes('Hour')) || 'Up to 30 hours'}`],
+    ['Connectivity', 'Bluetooth 5.3'],
+    ['Charging Port', 'USB-C'],
+    ['Weight', product.id <= 2 || product.id === 4 ? '5.4g (each earbud)' : '280g'],
+    ['Warranty', '2 Years'],
+    ...( [2,5].includes(product.id) ? [['ANC', 'Active Noise Cancellation']] : []),
+    ...( product.id === 6 ? [['Connectivity', 'Wi-Fi + Bluetooth 5.3'], ['Channels', '360° Omnidirectional']] : [])
+  ];
+
+  document.querySelector('#specsTable tbody').innerHTML = specs.map(([k, v]) => `
+    <tr><td>${k}</td><td>${v}</td></tr>
+  `).join('');
+
+  // Box contents
+  const boxItems = [
+    { icon: '🎧', label: product.name },
+    { icon: '🔌', label: 'USB-C Charging Cable' },
+    { icon: '📖', label: 'Quick Start Guide' },
+    { icon: '🛡️', label: 'Warranty Card' },
+    ...(product.id <= 2 || product.id === 4 ? [{ icon: '📦', label: 'Charging Case' }, { icon: '🫧', label: 'Ear Tips (3 sizes)' }] : [{ icon: '🎒', label: 'Carrying Case' }])
+  ];
+  document.getElementById('boxContents').innerHTML = boxItems.map(item => `
+    <div class="box-item"><span class="icon" aria-hidden="true">${item.icon}</span>${item.label}</div>
+  `).join('');
+
+  // Tabs
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected','true');
+      const panelId = btn.getAttribute('aria-controls');
+      document.getElementById(panelId).classList.add('active');
+    });
+  });
+
+  // Reviews
+  const SAMPLE_REVIEWS = [
+    { name: 'Priya S.', avatar: 'P', bg: '#4F46E5', rating: 5, date: 'June 2025', text: 'Absolutely love these! The sound quality is exceptional and they fit perfectly. Battery life is even better than advertised.' },
+    { name: 'Marcus L.', avatar: 'M', bg: '#22C55E', rating: 5, date: 'May 2025', text: 'I was skeptical at first but after using them for a month, I can confidently say these are the best I\'ve owned. The build quality feels premium and the sound is clear.' },
+    { name: 'Aisha K.', avatar: 'A', bg: '#F59E0B', rating: 4, date: 'April 2025', text: 'Great product overall. Connection is stable and the controls are intuitive. Would love a companion app with EQ controls, but even without it they sound fantastic.' }
+  ];
+  document.getElementById('avgRating').textContent = product.rating;
+  document.getElementById('avgStars').innerHTML = '★'.repeat(Math.floor(product.rating)) + (product.rating % 1 ? '½' : '');
+  document.getElementById('totalReviews').textContent = `Based on ${product.reviews} verified reviews`;
+  document.getElementById('reviewsList').innerHTML = SAMPLE_REVIEWS.map(r => `
+    <div class="pdp-review">
+      <div class="pdp-review-header">
+        <div class="pdp-review-avatar" style="background:${r.bg}" aria-hidden="true">${r.avatar}</div>
+        <div>
+          <div class="pdp-review-name">${r.name}</div>
+          <div class="pdp-review-date">${r.date}</div>
+        </div>
+        <div class="stars" style="margin-left:auto" aria-label="${r.rating} stars">${'★'.repeat(r.rating)}</div>
+      </div>
+      <p class="pdp-review-text">${r.text}</p>
+    </div>
+  `).join('');
+
+  // Related products
+  const related = PRODUCTS.filter(p => p.id !== product.id).slice(0, 4);
+  document.getElementById('relatedProducts').innerHTML = related.map(p => `
+    <div class="product-card related-card" style="min-width:220px;flex-shrink:0" role="listitem">
+      <div class="card-image-wrap" style="${!p.img ? `background:${p.imgGrad}` : ''}">
+        ${p.img ? `<img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.style.display='none';this.parentElement.style.background='${p.imgGrad}'">` : ''}
+      </div>
+      <div class="card-body">
+        <div class="card-category">${p.category}</div>
+        <h3 class="card-title" style="font-size:14px"><a href="product-detail.html?id=${p.id}">${p.name}</a></h3>
+        <div class="card-footer" style="padding-top:10px;margin-top:auto">
+          <div class="card-price" style="font-size:18px">$${p.price}</div>
+          <button class="btn-add-cart btn btn-sm" onclick="State.addToCart(${p.id})">Add</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  // Sticky cart bar
+  const stickyBar = document.getElementById('stickyCartBar');
+  document.getElementById('stickyName').textContent = product.name;
+  document.getElementById('stickyPrice').textContent = `$${product.price}`;
+  document.getElementById('stickyAddBtn').addEventListener('click', addToCart);
+
+  const pdpCtas = document.getElementById('pdpAddCart');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      stickyBar.classList.toggle('visible', !entry.isIntersecting);
+    });
+  }, { threshold: 0.5 });
+  observer.observe(pdpCtas);
+</script>
+</body>
+</html>
